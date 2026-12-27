@@ -13,6 +13,8 @@ resilient HTTP execution for:
 - machine status and reporting queries
 - configuration and maintenance commands
 
+Guide with examples: https://lab.mixsystems.net/vne/
+
 ## Maintainer
 
 <table>
@@ -35,7 +37,7 @@ resilient HTTP execution for:
 ## Package
 
 - Package ID: `MixSystems.VneCashRecycler`
-- Current channel: `1.0.0-rc.1` (initial standalone release candidate)
+- Latest version: [nuget.org](https://www.nuget.org/packages/MixSystems.VneCashRecycler)
 - Target framework: `net10.0`
 - License: `MIT`
 - Repository: `https://github.com/mix-systems/MixSystems.VneCashRecycler`
@@ -43,8 +45,11 @@ resilient HTTP execution for:
 ## Installation
 
 ```bash
-dotnet add package MixSystems.VneCashRecycler --prerelease
+dotnet add package MixSystems.VneCashRecycler
 ```
+
+The C# examples compile as they are in an ASP.NET Core project with implicit usings. `builder`, `app`, `client`
+and `ct` stand for the objects of your own application.
 
 ## Registration
 
@@ -139,7 +144,10 @@ Console.WriteLine($"Payment {progress.PaymentId}: {progress.LifecycleStatus}");
 Each created client is configured through `VneCashRecyclerClientOptions`:
 
 ```csharp
-new VneCashRecyclerClientOptions
+using MixSystems.VneCashRecycler.Configuration;
+using MixSystems.VneCashRecycler.ValueObjects;
+
+VneCashRecyclerClientOptions options = new()
 {
     Endpoint = new Uri("https://192.168.1.6/selfcashapi/"),
     DefaultOperatorName = new OperatorName("cashier-01"),
@@ -149,7 +157,7 @@ new VneCashRecyclerClientOptions
     },
     Resilience = new VneResilienceOptions
     {
-        AttemptTimeout = TimeSpan.FromSeconds(10),
+        AttemptTimeoutSeconds = 10,
         RetryCount = 2
     }
 };
